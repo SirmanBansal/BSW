@@ -1,0 +1,244 @@
+// Variables
+$blog-container-padding-large: 8.5rem;
+$blog-container-padding-medium: 2.5rem;
+$blog-container-padding-small: 1.5rem;
+
+// Breakpoints
+$breakpoint-small: 320px;
+$breakpoint-medium: 640px;
+$breakpoint-large: 991px;
+
+// Mixins
+@mixin container-base {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@mixin container-padding($left, $right) {
+  padding-left: $left;
+  padding-right: $right;
+}
+
+// BSW Container styles
+.bsw-blog-container {
+  @include container-base;
+  @include container-padding($blog-container-padding-large, $blog-container-padding-large);
+
+  &.blog-tag {
+    padding-left: 0;
+  }
+
+  // Responsive styles using mixins
+  @media (min-width: $breakpoint-small) {
+    max-width: 39.9375rem;
+    @include container-padding($blog-container-padding-small, $blog-container-padding-small);
+
+    &.blog-tag {
+      padding-left: $blog-container-padding-small;
+    }
+  }
+
+  @media (min-width: $breakpoint-medium) {
+    max-width: 61.9375rem;
+    @include container-padding($blog-container-padding-medium, $blog-container-padding-medium);
+
+    &.blog-tag {
+      padding-left: 0;
+      padding-right: $blog-container-padding-large;
+    }
+  }
+
+  @media (min-width: $breakpoint-large) {
+    max-width: 90rem;
+    @include container-padding($blog-container-padding-large, $blog-container-padding-large);
+
+    &.blog-tag {
+      padding-left: 0;
+    }
+  }
+}
+.blog-detail-wrapper{
+padding-top: 2.5rem;
+padding-bottom: 2.5rem;
+
+
+@media (min-width: $breakpoint-medium) {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+  .container{
+    @extend %bsw-container-shared;
+    .column-splitter{
+      // gap:1.5rem
+      &.-mx-2{
+        margin-left: 0rem;
+        margin-right: 0rem;
+      }
+      .px-2{
+        padding-left: 0;
+        padding-right: 0;
+      }
+      > :first-child {
+        padding-right: 1.5rem;
+        @media (max-width: $breakpoint-large ) {
+          padding-right: 0rem;
+        }
+      }
+      > :last-child {
+        .row{
+          display: flex;
+          flex-direction: column;
+        gap: 5rem;
+        }
+        @media (max-width: $breakpoint-large ) {
+          display: none;
+        }
+      }
+    }
+  }
+
+}
+
+.blog-details-page{
+  &-header {
+    // Equivalent to: flex flex-col items-start justify-center gap-4
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--spacing-size-small); // 1rem (equivalent to gap-4)
+    padding-bottom: var(--spacing-size-medium); // Using spacing token from tailwind config
+    
+    h1 {
+     
+      // Equivalent to: text-primary-a5 font-sharp-sans-bold text-3xl
+      color: var(--color-primary-a5);
+      font-family: var(--font-sharp-sans-bold), sans-serif;
+      font-weight: var(--font-weight-bold);
+      font-size: var(--text-3xl); // 1.875rem
+      line-height: 2.25rem;
+    }
+    
+    &-meta {
+      // Equivalent to: flex flex-wrap items-center gap-size-xxsmall text-secondary-a2 font-sharp-sans text-sm
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--spacing-size-xxsmall); // 0.25rem
+      color: var(--color-secondary-a2);
+      font-family: var(--font-sharp-sans-book), sans-serif;
+      font-weight: var(--font-weight-normal);
+      font-size: var(--text-sm); // 0.875rem
+      
+      .category {
+        // Equivalent to: text-secondary-a2 uppercase tracking-wide font-sharp-sans-bold
+        color: var(--color-secondary-a2);
+        text-transform: uppercase;
+        letter-spacing: 0.025em; // tracking-wide
+        font-family: var(--font-sharp-sans-bold), sans-serif;
+        font-weight: var(--font-weight-bold);
+      }
+      
+      .separator {
+        // Equivalent to: hidden sm:inline text-secondary-a8 text-base mx-size-xxsmall font-sharp-sans-medium
+        display: none;
+        color: var(--color-secondary-a8);
+        font-size: var(--text-base); // 16px
+        margin-left: var(--spacing-size-xxsmall);
+        margin-right: var(--spacing-size-xxsmall);
+        font-family: var(--font-sharp-sans-medium), sans-serif;
+        font-weight: var(--font-weight-medium);
+        
+        // Show on small screens and up (640px+)
+        @media (min-width: 640px) {
+          display: inline;
+        }
+      }
+      
+      .author {
+        // Equivalent to: font-sharp-sans-semibold
+        font-family: var(--font-sharp-sans-semibold), sans-serif;
+        font-weight: var(--font-weight-semibold);
+      }
+      
+      .date {
+        // Default styling (inherits from parent)
+        font-family: var(--font-sharp-sans-book), sans-serif;
+        font-weight: var(--font-weight-normal);
+      }
+    }
+  }
+  
+
+} 
+ .blog-details-content {
+  h1 {
+     
+    // Equivalent to: text-primary-a5 font-sharp-sans-bold text-3xl
+    color: var(--color-primary-a5);
+    font-family: var(--font-sharp-sans-bold), sans-serif;
+    font-weight: var(--font-weight-bold);
+    font-size: var(--text-3xl); // 1.875rem
+    line-height: 2.25rem;
+  }
+  img{
+      padding-top: var(--spacing-size-medium);
+  }
+  p{
+      color: var(--color-secondary-a2);
+      font-family: var(--font-sharp-sans-semibold), sans-serif;
+      font-weight: var(--font-weight-semibold);
+      font-size: var(--text-lg);
+      font-style: normal;
+      line-height: 28px;
+      padding-top: var(--spacing-size-medium);
+    
+  }
+ p,li,h2,h3,h4,h5,h6{ a{
+      text-decoration: none;
+      font-family: var(--font-sharp-sans-bold), sans-serif;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-primary-a3);
+      &:hover {
+          color: var(--color-primary-a3-hover);
+      }
+  }}
+  h2{
+      color: var(--color-secondary-a1);
+      font-family: var(--font-sharp-sans-semibold), sans-serif;
+      font-weight: var(--font-weight-semibold);
+      font-size: var(--text-2xl);
+      font-style: normal;
+      line-height: 28px;
+      padding-top: var(--spacing-size-large);
+  
+  }
+  h3{
+    padding-top: var(--spacing-size-large);
+  }
+  ul,ol{
+      margin:16px;
+      // padding-bottom: var(--spacing-size-medium);
+      li{
+          color: var(--color-secondary-a2);
+          font-family: var(--font-sharp-sans-medium), sans-serif;
+          font-weight: var(--font-weight-medium);
+          font-size: var(--text-lg);
+          font-style: normal;
+          line-height: 28px;
+
+        
+      }
+     
+  }
+  em{
+      font-style: italic;
+  }
+  .author-description{
+    p{
+      padding-top: 0;
+    }
+  }
+}

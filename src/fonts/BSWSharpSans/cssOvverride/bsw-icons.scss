@@ -1,0 +1,555 @@
+@font-face {
+  font-family: 'bsw-icons';
+  src: local('bsw-icons'), url('./fonts/bsw-icons.ttf') format('truetype');
+  font-display: swap;
+}
+@mixin bsw-icon-base {
+  font-family: 'bsw-icons' !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-style: normal;
+  font-variant: normal;
+  font-weight: normal;
+  text-decoration: none;
+  text-transform: none;
+  display: inline-block;
+}
+
+.bsw-icon-account:before {
+  @include bsw-icon-base;
+  content: '\e001';
+}
+.bsw-icon-alert:before {
+  @include bsw-icon-base;
+  content: '\e002';
+}
+.bsw-icon-aqc:before {
+  @include bsw-icon-base;
+  content: '\e003';
+}
+.bsw-icon-area-code:before {
+  @include bsw-icon-base;
+  content: '\e004';
+}
+.bsw-icon-arrow-45:before {
+  @include bsw-icon-base;
+  content: '\e005';
+}
+.bsw-icon-arrow-down:before {
+  @include bsw-icon-base;
+  content: '\e006';
+}
+.bsw-icon-arrow:before {
+  @include bsw-icon-base;
+  content: '\e007';
+}
+.bsw-icon-arrow-up:before {
+  @include bsw-icon-base;
+  content: '\f126';
+}
+.bsw-icon-atm:before {
+  @include bsw-icon-base;
+  content: '\e008';
+}
+.bsw-icon-bag:before {
+  @include bsw-icon-base;
+  content: '\e009';
+}
+.bsw-icon-blog:before {
+  @include bsw-icon-base;
+  content: '\e00a';
+}
+.bsw-icon-building:before {
+  @include bsw-icon-base;
+  content: '\e00b';
+}
+.bsw-icon-calendar:before {
+  @include bsw-icon-base;
+  content: '\e00c';
+}
+.bsw-icon-camera:before {
+  @include bsw-icon-base;
+  content: '\e00d';
+}
+.bsw-icon-car:before {
+  @include bsw-icon-base;
+  content: '\e00e';
+}
+.bsw-icon-chat:before {
+  @include bsw-icon-base;
+  content: '\e00f';
+}
+.bsw-icon-check:before {
+  @include bsw-icon-base;
+  content: '\e010';
+}
+.bsw-icon-chevron-down:before {
+  @include bsw-icon-base;
+  content: '\e011';
+}
+.bsw-icon-chevron-left:before {
+  @include bsw-icon-base;
+  content: '\e012';
+}
+.bsw-icon-chevron-right:before {
+  @include bsw-icon-base;
+  content: '\e013';
+}
+.bsw-icon-chevron-up:before {
+  @include bsw-icon-base;
+  content: '\e014';
+}
+.bsw-icon-chip:before {
+  @include bsw-icon-base;
+  content: '\e015';
+}
+.bsw-icon-clipboard:before {
+  @include bsw-icon-base;
+  content: '\e016';
+}
+.bsw-icon-clock:before {
+  @include bsw-icon-base;
+  content: '\e017';
+}
+.bsw-icon-covid-19:before {
+  @include bsw-icon-base;
+  content: '\e018';
+}
+.bsw-icon-credentials:before {
+  @include bsw-icon-base;
+  content: '\e019';
+}
+.bsw-icon-credit-card:before {
+  @include bsw-icon-base;
+  content: '\e01a';
+}
+.bsw-icon-dining-options:before {
+  @include bsw-icon-base;
+  content: '\e01b';
+}
+.bsw-icon-directions:before {
+  @include bsw-icon-base;
+  content: '\e01c';
+}
+.bsw-icon-dot:before {
+  @include bsw-icon-base;
+  content: '\e01d';
+}
+.bsw-icon-edit:before {
+  @include bsw-icon-base;
+  content: '\e01e';
+}
+.bsw-icon-ellipsis:before {
+  @include bsw-icon-base;
+  content: '\e01f';
+}
+.bsw-icon-exclamation:before {
+  @include bsw-icon-base;
+  content: '\e020';
+}
+.bsw-icon-expand:before {
+  @include bsw-icon-base;
+  content: '\e021';
+}
+.bsw-icon-facebook:before {
+  @include bsw-icon-base;
+  content: '\e022';
+}
+.bsw-icon-find-care:before {
+  @include bsw-icon-base;
+  content: '\e023';
+}
+.bsw-icon-globe:before {
+  @include bsw-icon-base;
+  content: '\e024';
+}
+.bsw-icon-grid:before {
+  @include bsw-icon-base;
+  content: '\e025';
+}
+.bsw-icon-hamburger:before {
+  @include bsw-icon-base;
+  content: '\e026';
+}
+.bsw-icon-help:before {
+  @include bsw-icon-base;
+  content: '\e027';
+}
+.bsw-icon-help2:before {
+  @include bsw-icon-base;
+  content: '\e028';
+}
+.bsw-icon-information:before {
+  @include bsw-icon-base;
+  content: '\e029';
+}
+.bsw-icon-instagram:before {
+  @include bsw-icon-base;
+  content: '\e02a';
+}
+.bsw-icon-insurance:before {
+  @include bsw-icon-base;
+  content: '\e02b';
+}
+.bsw-icon-location:before {
+  @include bsw-icon-base;
+  content: '\e02c';
+}
+.bsw-icon-mask:before {
+  @include bsw-icon-base;
+  content: '\e02d';
+}
+.bsw-icon-medical:before {
+  @include bsw-icon-base;
+  content: '\e02e';
+  padding-right: 0.5rem;
+}
+.bsw-icon-message:before {
+  @include bsw-icon-base;
+  content: '\e02f';
+}
+.bsw-icon-minimize:before {
+  @include bsw-icon-base;
+  content: '\e030';
+}
+.bsw-icon-minus:before {
+  @include bsw-icon-base;
+  content: '\e031';
+}
+.bsw-icon-money:before {
+  @include bsw-icon-base;
+  content: '\e032';
+}
+.bsw-icon-multilingual:before {
+  @include bsw-icon-base;
+  content: '\e033';
+}
+.bsw-icon-mute:before {
+  @include bsw-icon-base;
+  content: '\e034';
+}
+.bsw-icon-my-location:before {
+  @include bsw-icon-base;
+  content: '\e035';
+}
+.bsw-icon-new-patient:before {
+  @include bsw-icon-base;
+  content: '\e036';
+}
+.bsw-icon-no-patient:before {
+  @include bsw-icon-base;
+  content: '\e037';
+}
+.bsw-icon-parking:before {
+  @include bsw-icon-base;
+  content: '\e038';
+}
+.bsw-icon-pause:before {
+  @include bsw-icon-base;
+  content: '\e039';
+}
+.bsw-icon-phone:before {
+  @include bsw-icon-base;
+  content: '\e03a';
+}
+.bsw-icon-pinterest:before {
+  @include bsw-icon-base;
+  content: '\e03b';
+}
+.bsw-icon-play:before {
+  @include bsw-icon-base;
+  content: '\e03c';
+}
+.bsw-icon-plus:before {
+  @include bsw-icon-base;
+  content: '\e03d';
+}
+.bsw-icon-post-office:before {
+  @include bsw-icon-base;
+  content: '\e03e';
+}
+.bsw-icon-printer:before {
+  @include bsw-icon-base;
+  content: '\e03f';
+}
+.bsw-icon-proxy:before {
+  @include bsw-icon-base;
+  content: '\e040';
+}
+.bsw-icon-recent-search:before {
+  @include bsw-icon-base;
+  content: '\e041';
+}
+.bsw-icon-resource:before {
+  @include bsw-icon-base;
+  content: '\e042';
+}
+.bsw-icon-results:before {
+  @include bsw-icon-base;
+  content: '\e043';
+}
+.bsw-icon-search-doctors:before {
+  @include bsw-icon-base;
+  content: '\e044';
+}
+.bsw-icon-search-locations:before {
+  @include bsw-icon-base;
+  content: '\e045';
+}
+.bsw-icon-search-medical-records:before {
+  @include bsw-icon-base;
+  content: '\e046';
+}
+.bsw-icon-search:before {
+  @include bsw-icon-base;
+  content: '\e047';
+}
+.bsw-icon-secure:before {
+  @include bsw-icon-base;
+  content: '\e048';
+}
+.bsw-icon-security:before {
+  @include bsw-icon-base;
+  content: '\e049';
+}
+.bsw-icon-service:before {
+  @include bsw-icon-base;
+  content: '\e04a';
+}
+.bsw-icon-settings:before {
+  @include bsw-icon-base;
+  content: '\e04b';
+}
+.bsw-icon-share:before {
+  @include bsw-icon-base;
+  content: '\e04c';
+}
+.bsw-icon-sort:before {
+  @include bsw-icon-base;
+  content: '\e04d';
+}
+.bsw-icon-star:before {
+  @include bsw-icon-base;
+  content: '\e04e';
+}
+.bsw-icon-tab-chip:before {
+  @include bsw-icon-base;
+  content: '\e04f';
+}
+.bsw-icon-testing:before {
+  @include bsw-icon-base;
+  content: '\e050';
+}
+.bsw-icon-text-reminders:before {
+  @include bsw-icon-base;
+  content: '\e051';
+}
+.bsw-icon-twitter:before {
+  @include bsw-icon-base;
+  content: '\e052';
+}
+.bsw-icon-unmute:before {
+  @include bsw-icon-base;
+  content: '\e053';
+}
+.bsw-icon-vaccine:before {
+  @include bsw-icon-base;
+  content: '\e054';
+}
+.bsw-icon-video-visit:before {
+  @include bsw-icon-base;
+  content: '\e055';
+}
+.bsw-icon-visitor-lounge:before {
+  @include bsw-icon-base;
+  content: '\e056';
+}
+.bsw-icon-wallet:before {
+  @include bsw-icon-base;
+  content: '\e057';
+}
+.bsw-icon-weather:before {
+  @include bsw-icon-base;
+  content: '\e058';
+}
+.bsw-icon-x:before {
+  @include bsw-icon-base;
+  content: '\e059';
+}
+.bsw-icon-youtube:before {
+  @include bsw-icon-base;
+  content: '\e05a';
+}
+.bsw-icon-bswh-symbol:before {
+  @include bsw-icon-base;
+  content: '\f101';
+}
+.bsw-icon-help-center:before {
+  @include bsw-icon-base;
+  content: '\f102';
+}
+.bsw-icon-question:before {
+  @include bsw-icon-base;
+  content: '\f103';
+}
+.bsw-icon-attachment:before {
+  @include bsw-icon-base;
+  content: '\f104';
+}
+.bsw-icon-patient:before {
+  @include bsw-icon-base;
+  content: '\f105';
+}
+.bsw-icon-medications:before {
+  @include bsw-icon-base;
+  content: '\f106';
+}
+.bsw-icon-favorite-filled:before {
+  @include bsw-icon-base;
+  content: '\f107';
+}
+.bsw-icon-favorite:before {
+  @include bsw-icon-base;
+  content: '\f108';
+}
+.bsw-icon-linkedin:before {
+  @include bsw-icon-base;
+  content: '\f109';
+}
+.bsw-icon-visibility-off:before {
+  @include bsw-icon-base;
+  content: '\f10a';
+}
+.bsw-icon-visibility-on:before {
+  @include bsw-icon-base;
+  content: '\f10b';
+}
+.bsw-icon-docs-folder:before {
+  @include bsw-icon-base;
+  content: '\f10c';
+}
+.bsw-icon-sort-order:before {
+  @include bsw-icon-base;
+  content: '\f10d';
+}
+.bsw-icon-logout:before {
+  @include bsw-icon-base;
+  content: '\f10e';
+}
+.bsw-icon-prescription:before {
+  @include bsw-icon-base;
+  content: '\f10f';
+}
+.bsw-icon-download:before {
+  @include bsw-icon-base;
+  content: '\f110';
+}
+.bsw-icon-message-notification:before {
+  @include bsw-icon-base;
+  content: '\f111';
+}
+.bsw-icon-reset:before {
+  @include bsw-icon-base;
+  content: '\f112';
+}
+.bsw-icon-trash:before {
+  @include bsw-icon-base;
+  content: '\f113';
+}
+.bsw-icon-copy:before {
+  @include bsw-icon-base;
+  content: '\f114';
+}
+.bsw-icon-add-to-calendar:before {
+  @include bsw-icon-base;
+  content: '\f115';
+}
+.bsw-icon-support:before {
+  @include bsw-icon-base;
+  content: '\f116';
+}
+.bsw-icon-twitter-x:before {
+  @include bsw-icon-base;
+  content: '\f117';
+}
+.bsw-icon-docs-paper:before {
+  @include bsw-icon-base;
+  content: '\f118';
+}
+.bsw-icon-chat-fcn:before {
+  @include bsw-icon-base;
+  content: '\f119';
+}
+.bsw-icon-headache:before {
+  @include bsw-icon-base;
+  content: '\f11a';
+}
+.bsw-icon-age:before {
+  @include bsw-icon-base;
+  content: '\f11b';
+}
+.bsw-icon-bluetooth:before {
+  @include bsw-icon-base;
+  content: '\f11c';
+}
+.bsw-icon-occupation:before {
+  @include bsw-icon-base;
+  content: '\f11d';
+}
+.bsw-icon-quote-left:before {
+  @include bsw-icon-base;
+  content: '\f11e';
+}
+.bsw-icon-quote-right:before {
+  @include bsw-icon-base;
+  content: '\f11f';
+}
+.bsw-icon-thumb-down:before {
+  @include bsw-icon-base;
+  content: '\f120';
+}
+.bsw-icon-thumb-up:before {
+  @include bsw-icon-base;
+  content: '\f121';
+}
+.bsw-icon-walk-in:before {
+  @include bsw-icon-base;
+  content: '\f122';
+}
+.bsw-icon-pin-off:before {
+  @include bsw-icon-base;
+  content: '\f123';
+}
+.bsw-icon-pin-on:before {
+  @include bsw-icon-base;
+  content: '\f124';
+}
+.bsw-icon-house:before {
+  @include bsw-icon-base;
+  content: '\f125';
+}
+.bsw-icon-barcode:before {
+  @include bsw-icon-base;
+  content: '\f127';
+}
+.bsw-icon-book:before {
+  @include bsw-icon-base;
+  content: '\f128';
+}
+.bsw-icon-sparkle:before {
+  @include bsw-icon-base;
+  content: '\f129';
+}
+
+/* Custom after arrow class - appears inline after text */
+.bsw-icon-arrow-after:after {
+  content: '\e007';
+  font-family: 'bsw-icons' !important;
+  text-decoration: none !important;
+  text-transform: none !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding-left: 0.25rem;
+  display: inline;
+  vertical-align: bottom;
+}

@@ -1,0 +1,829 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Keyframe animations */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SVG "Scrubbing In" Logo Animations */
+@keyframes drawPath {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* Scrubbing In SVG Logo Animation Classes - Scoped to gradient-banner-content to prevent affecting other components */
+/* Base animation for all .scrubbing elements - only plays once on page load */
+.gradient-banner-content:not(.animation-complete) path.scrubbing,
+.gradient-banner-content:not(.animation-complete) .scrubbing {
+  opacity: 0;
+  animation: drawPath 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: 0s;
+}
+
+/* After animation completes, keep final state */
+.gradient-banner-content.animation-complete path.scrubbing,
+.gradient-banner-content.animation-complete .scrubbing {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Stagger animation delays for each letter in "scrubbing" */
+.gradient-banner-content #s path.scrubbing,
+.gradient-banner-content #s .scrubbing {
+  animation-delay: 0.1s;
+}
+.gradient-banner-content #c path.scrubbing,
+.gradient-banner-content #c .scrubbing {
+  animation-delay: 0.2s;
+}
+.gradient-banner-content #r path.scrubbing,
+.gradient-banner-content #r .scrubbing {
+  animation-delay: 0.3s;
+}
+.gradient-banner-content #u path.scrubbing,
+.gradient-banner-content #u .scrubbing {
+  animation-delay: 0.4s;
+}
+.gradient-banner-content #b1 path.scrubbing,
+.gradient-banner-content #b1 .scrubbing {
+  animation-delay: 0.5s;
+}
+.gradient-banner-content #b2 path.scrubbing,
+.gradient-banner-content #b2 .scrubbing {
+  animation-delay: 0.6s;
+}
+.gradient-banner-content #i1 path.scrubbing,
+.gradient-banner-content #i1 .scrubbing {
+  animation-delay: 0.7s;
+}
+.gradient-banner-content #n1 path.scrubbing,
+.gradient-banner-content #n1 .scrubbing {
+  animation-delay: 0.8s;
+}
+.gradient-banner-content #g path.scrubbing,
+.gradient-banner-content #g .scrubbing {
+  animation-delay: 0.9s;
+}
+
+/* Base animation for all .in elements (bubble and "in" text) - only plays once on page load */
+.gradient-banner-content:not(.animation-complete) path.in,
+.gradient-banner-content:not(.animation-complete) .in {
+  opacity: 0;
+  animation: fadeInLeft 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: 0s;
+}
+
+/* After animation completes, keep final state */
+.gradient-banner-content.animation-complete path.in,
+.gradient-banner-content.animation-complete .in {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+/* Stagger animation delays for "in" section */
+.gradient-banner-content #bubble path.in,
+.gradient-banner-content #bubble .in {
+  animation-delay: 1s;
+}
+.gradient-banner-content #i path.in,
+.gradient-banner-content #i .in {
+  animation-delay: 1.2s;
+}
+.gradient-banner-content #n path.in,
+.gradient-banner-content #n .in {
+  animation-delay: 1.3s;
+}
+
+@layer utilities {
+  .pb-mobile-cta {
+    padding-bottom: 120px;
+  }
+
+  /* RichText Content Styling - Constrains images, SVGs, and media */
+  .richtext-content img,
+  .richtext-content svg,
+  .richtext-content picture,
+  .richtext-content video {
+    max-width: 100%;
+    height: auto;
+    display: inline-block;
+    vertical-align: middle;
+    margin-top: 17px;
+    margin-bottom: 10px;
+    margin-right: 8px;
+  }
+
+  /* Ensure editing capabilities are preserved in Sitecore */
+  .richtext-content {
+    pointer-events: auto;
+    user-select: text;
+  }
+
+  /* In editing mode, allow normal interaction with all elements */
+  .editing-mode .richtext-content * {
+    pointer-events: auto;
+    user-select: text;
+  }
+
+  .richtext-content img {
+    max-height: 20px; /* Smaller on mobile */
+    width: auto;
+    object-fit: contain;
+  }
+
+  /* Default SVG styling for icons - override for banner SVGs */
+  .richtext-content svg {
+    max-height: 20px; /* Smaller constraint for SVG icons on mobile */
+    max-width: 20px;
+    width: auto;
+    height: auto;
+  }
+
+  /* Exception: Banner SVGs (like Scrubbing In logo) should be full size */
+  .gradient-banner-content .richtext-content svg {
+    max-height: none;
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+  }
+
+  .richtext-content picture img {
+    max-height: 20px;
+    width: auto;
+    object-fit: contain;
+  }
+}
+
+/*
+    Hides Sitecore editor markup,
+    if you run the app in connected mode while the Sitecore cookies
+    are set to edit mode.
+  */
+.scChromeData,
+.scpm {
+  display: none !important;
+}
+
+/*
+    Styles for default JSS error components
+  */
+.sc-jss-editing-error,
+.sc-jss-placeholder-error {
+  padding: 1em;
+  background-color: lightyellow;
+}
+
+/* 
+    Style for default content block
+  */
+.contentTitle {
+  font-size: 3.5rem;
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+a {
+  text-decoration: none;
+}
+.text-h1 {
+  @apply text-4xl font-extrabold tracking-tight lg:text-5xl leading-none;
+}
+.text-h2 {
+  @apply text-3xl font-semibold tracking-tight;
+}
+.text-h3 {
+  @apply text-2xl font-semibold tracking-tight;
+}
+.text-h4 {
+  @apply text-xl font-semibold tracking-tight;
+}
+.text-h5 {
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+.text-h6 {
+  font-size: 1rem;
+  font-weight: bold;
+}
+.text-p {
+  font-size: 1rem;
+  font-weight: normal;
+}
+/* .slick-next {
+  @apply right-6 !important;
+} */
+
+@layer base {
+  :root,
+  .fastlanewebsite {
+    --accent: #f4f4f5;
+    --accent-foreground: #0c4a6e;
+    --background: #ffffff;
+    --border: #d4d4d8;
+    --base-border: #ddd;
+    --card: #ffffff;
+    --card-foreground: #09090b;
+    --destructive: #dc2626;
+    --destructive-foreground: #fef2f2;
+    --foreground: #18181b;
+    --input: #e4e4e7;
+    --muted: #e4e4e7;
+    --muted-foreground: #71717a;
+    --popover: #ffffff;
+    --popover-foreground: #09090b;
+    --primary: #0c4a6e;
+    --primary-foreground: #fafafa;
+    --ring: #18181b;
+    --secondary: #e4e4e7;
+    --secondary-foreground: #18181b;
+    --chart-1: #2a9d90;
+    --chart-2: #e76e50;
+    --chart-3: #274754;
+    --chart-4: #e8c468;
+    --chart-5: #f4a462;
+    --sidebar-background: #fafafa;
+    --sidebar-foreground: #1d4ed8;
+    --sidebar-primary: #18181b;
+    --sidebar-primary-foreground: #fafafa;
+    --sidebar-accent: #f4f4f5;
+    --sidebar-accent-foreground: #18181b;
+    --sidebar-border: #e5e7eb;
+    --sidebar-ring: #a1a1aa;
+    --rounded-default: 4px;
+    --rounded-sm: 2px;
+    --rounded-md: 6px;
+    --rounded-lg: 8px;
+    --rounded-xl: 12px;
+    --rounded-full: 9999px;
+    --rounded-none: 0;
+
+    /* Border Width */
+    --border-width-border: 1px;
+    --text-xs: 12px;
+    --leading-0: 0;
+    --leading-3: 14;
+    --leading-xs: 12;
+    --leading-4: 16;
+    --text-sm: 0.875rem;
+    --leading-5: 20;
+    --text-base: 16px;
+    --leading-6: 24;
+    --text-lg: 1.125rem;
+    --leading-7: 28;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --leading-8: 32;
+    --text-3xl: 1.875rem;
+    --leading-9: 36;
+    --text-4xl: 2.25rem;
+    --leading-10: 40;
+    --text-5xl: 3rem;
+    --text-6xl: 60px;
+    --leading-11: 60px;
+    --semibold: 600;
+    --tight: -0.4000000059604645;
+    --normal: 400;
+    --medium: 500;
+    --bold: 700;
+
+    /* Spacing */
+    --spacing-0: 0px;
+    --spacing-sm: 1.25rem;
+    --spacing-md: 1.875rem;
+    --spacing-lg: 3.125rem;
+    --spacing-xl: 75px;
+    --spacing-11: 2.75rem;
+    --spacing-20: 20px;
+
+    /* Spacing Tokens */
+    --spacing-size-none: 0px;
+    --spacing-size-xxsmall: 0.25rem;
+    --spacing-size-xsmall: 0.5rem;
+    --spacing-size-small: 1rem;
+    --spacing-size-medium: 1.5rem;
+    --spacing-size-large: 2rem;
+    --spacing-size-xlarge: 2.5rem;
+    --spacing-size-xxlarge: 4rem;
+    --spacing-size-xxxlarge: 6.5rem;
+
+    /* Height */
+    --height-387: 387px;
+    --height-600: 600px;
+    --header-height: 80px;
+    --subsite-header-height: 60px;
+
+    /* Shadow */
+    --shadow-light: 0px 2px 6px rgba(0, 0, 0, 0.1);
+    --shadow-medium: 0px 4px 12px rgba(0, 0, 0, 0.2);
+    --shadow-heavy: 0px 8px 24px rgba(0, 0, 0, 0.3);
+    --interactive-card-shadow: 2px 8px 10px #3a445526;
+
+    /* Interactive Card Icon Drop Shadows */
+    --drop-shadow-icon-red: -4px 4px 0px rgba(177, 41, 67, 0.4);
+    --drop-shadow-icon-red-hover: -4px 4px 0px rgba(177, 41, 67, 0.6);
+    --drop-shadow-icon-purple: -4px 4px 0px rgba(95, 39, 126, 0.4);
+    --drop-shadow-icon-purple-hover: -4px 4px 0px rgba(95, 39, 126, 0.6);
+    --drop-shadow-icon-green: -4px 4px 0px rgba(63, 159, 144, 0.4);
+    --drop-shadow-icon-green-hover: -4px 4px 0px rgba(63, 159, 144, 0.6);
+    --drop-shadow-icon-yellow: -4px 4px 0px rgba(255, 183, 27, 0.4);
+    --drop-shadow-icon-yellow-hover: -4px 4px 0px rgba(255, 183, 27, 0.6);
+    --drop-shadow-icon-white: -4px 4px 0px rgba(0, 0, 0, 0.15);
+    --drop-shadow-icon-white-hover: -4px 4px 0px rgba(0, 0, 0, 0.25);
+    
+    /* Shadow SM - Figma Design System */
+    --shadow-sm-1-offset-x: 0;
+    --shadow-sm-1-offset-y: 1px;
+    --shadow-sm-1-blur-radius: 3px;
+    --shadow-sm-1-spread-radius: 0;
+    --shadow-sm-1-color: rgba(0, 0, 0, 0.1);
+    --shadow-sm-2-offset-x: 0;
+    --shadow-sm-2-offset-y: 1px;
+    --shadow-sm-2-blur-radius: 2px;
+    --shadow-sm-2-spread-radius: -1px;
+    --shadow-sm-2-color: rgba(0, 0, 0, 0.1);
+    --slate: #f1f5f9;
+
+    /* Primary Colors */
+    --color-primary-a1: #003da6;
+    --color-primary-a2: #364248;
+    --color-ex-link-light: #007eb4;
+    --base-foreground: #364248;
+    --color-primary-a3: #007eb4;
+    --color-primary-a3-hover: #004f6a;
+    --color-primary-a4: #016a99;
+    --color-primary-a5: #3a4455;
+    --color-primary-b1: #ffb71b;
+    --color-primary-b2: #ffc342;
+    --color-primary-c1: #ffffff;
+
+    /* Secondary Colors */
+    --color-secondary-a1: #364248;
+    --color-secondary-a2: #586f78;
+    --color-secondary-a3: #c9c9c5;
+    --color-secondary-a4: #dddddd;
+    --color-secondary-a5: #eceded;
+    --color-secondary-a6: #f8f8f8;
+    --color-secondary-a7: #6b7280;
+    --color-secondary-a8: #959593;
+    --color-secondary-b1: #fee9bc;
+    --color-secondary-b2: #fff8e6;
+    --color-secondary-c1: #e5f5fb;
+    --color-secondary-c2: #f5feff;
+    --color-secondary-d1: #ff9527;
+
+    --color-secondary-e1: #8f659c;
+
+    /* Tertiary Colors */
+    --color-tertiary-a1: #933f10;
+    --color-tertiary-b1: #5f277e;
+    --color-tertiary-b2: #dacde0;
+    --color-tertiary-c1: #156250;
+    --color-tertiary-d1: #682875;
+
+    /* System Colors */
+    --color-system-a1: #3f9f90;
+    --color-system-a2: #ddf5f2;
+    --color-system-a3: #158570;
+    --color-system-b1: #b12943;
+    --color-system-b2: #d5647a;
+    --color-system-b3: #f9e8eb;
+    --color-system-b4: #cd4660;
+
+    /* Interaction State Colors */
+    --color-interaction-hover-bg: #fff8e6;
+    --color-interaction-hover-border: #ffb71b;
+    --color-interaction-active-bg: #f5feff;
+    --color-interaction-active-border: #007eb4;
+    --color-interaction-focus: #3a97f9;
+    --color-interaction-focus-outline: rgba(163, 163, 163, 0.5);
+
+    /* IconizedLinkList Hover Colors */
+    --color-iconized-link-hover-bg: #fff5de;
+    --color-iconized-link-hover-border: #fecd4c;
+
+    /* Text Colors */
+    --color-text-accent: #fecd4c;
+
+    /* BSW Brand Colors - From Figma Design System */
+    --color-bsw-blue: #007eb4;
+    --color-bsw-green: #3f9f90;
+    --color-bsw-purple: #8f659c;
+    --color-bsw-purple-50: #a855f780;
+    --color-bsw-purple-10: #a855f71a;
+    --color-bsw-red: #d5647a;
+
+    /* Gradient Colors */
+    --gradient-primary-a1: linear-gradient(45deg, #3c9cc4 50%, #56a8cf 50%);
+    --gradient-primary-a2: linear-gradient(45deg, #ebf3f6 50%, #f7f9fa 50%);
+
+    /* Section Background Colors */
+    --section-bg-light: #f7f9fa;
+    --color-text-description: #485761;
+
+    /* Section Shadows */
+    --section-shadow-inset: inset 0px 20px 23px -10px rgba(68, 92, 114, 0.14),
+      inset 0px -11px 8px -10px rgba(68, 92, 114, 0.14);
+
+    /* Interactive Card Shadows */
+    --interactive-card-shadow: 2px 8px 10px #3a445526;
+
+    /* Font weight CSS custom properties for consistent usage */
+    --font-weight-thin: 100;
+    --font-weight-extralight: 200;
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    --font-weight-black: 900;
+  }
+
+  .dark,
+  .dark .fastlanewebsite {
+    --slate: #082f49;
+    --accent: #075985;
+    --accent-foreground: #fafafa;
+    --background: #082f49;
+    --border: #0369a1;
+    --card: #082f49;
+    --card-foreground: #fafafa;
+    --destructive: #7f1d1d;
+    --destructive-foreground: #fef2f2;
+    --foreground: #fafafa;
+    --input: #075985;
+    --muted: #075985;
+    --muted-foreground: #a1a1aa;
+    --popover: #09090b;
+    --popover-foreground: #fafafa;
+    --primary: #bae6fd;
+    --primary-foreground: #18181b;
+    --ring: #d4d4d8;
+    --secondary: #0369a1;
+    --secondary-foreground: #fafafa;
+    --chart-1: #2662d9;
+    --chart-2: #e23670;
+    --chart-3: #e88c30;
+    --chart-4: #af57db;
+    --chart-5: #2eb88a;
+    --sidebar-background: #18181b;
+    --sidebar-foreground: #f4f4f5;
+    --sidebar-primary: #1d4ed8;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #27272a;
+    --sidebar-accent-foreground: #f4f4f5;
+    --sidebar-border: #27272a;
+    --sidebar-ring: #d4d4d8;
+  }
+  * {
+    @apply border-border font-sharp-sans-book;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1 {
+    @apply text-h1 font-sharp-sans-bold;
+  }
+  h2 {
+    @apply text-h2 font-sharp-sans-semibold;
+  }
+  h3 {
+    @apply text-h3 font-sharp-sans-semibold;
+  }
+  h4 {
+    @apply text-h4 font-sharp-sans-medium;
+  }
+  h5 {
+    @apply text-h5 font-sharp-sans-medium;
+  }
+  h6 {
+    @apply text-h6 font-sharp-sans-medium;
+  }
+  p {
+    @apply text-p font-sharp-sans-book;
+  }
+  /* Sharp Sans utility classes - using direct font families */
+  .font-sharp-sans-thin {
+    font-family: var(--font-sharp-sans-thin), sans-serif;
+    font-weight: var(--font-weight-thin);
+  }
+
+  .font-sharp-sans-light {
+    font-family: var(--font-sharp-sans-light), sans-serif;
+    font-weight: var(--font-weight-light);
+  }
+
+  .font-sharp-sans-book {
+    font-family: var(--font-sharp-sans-book), sans-serif;
+    font-weight: var(--font-weight-normal);
+  }
+
+  .font-sharp-sans-medium {
+    font-family: var(--font-sharp-sans-medium), sans-serif;
+    font-weight: var(--font-weight-medium);
+  }
+
+  .font-sharp-sans-semibold {
+    font-family: var(--font-sharp-sans-semibold), sans-serif;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .font-sharp-sans-bold {
+    font-family: var(--font-sharp-sans-bold), sans-serif;
+    font-weight: var(--font-weight-bold);
+  }
+
+  .font-sharp-sans-extrabold {
+    font-family: var(--font-sharp-sans-extrabold), sans-serif;
+    font-weight: var(--font-weight-extrabold);
+  }
+
+  /* Base font class - maps to book variant */
+  .font-sharp-sans {
+    font-family: var(--font-sharp-sans-book), sans-serif;
+    font-weight: var(--font-weight-normal);
+  }
+
+  /* GT-Maru utility classes */
+  .font-gt-maru-regular {
+    font-family: var(--font-gt-maru-regular), sans-serif;
+    font-weight: var(--font-weight-normal);
+  }
+
+  .font-gt-maru-bold {
+    font-family: var(--font-gt-maru-bold), sans-serif;
+    font-weight: var(--font-weight-bold);
+  }
+
+  .font-gt-maru-black {
+    font-family: var(--font-gt-maru-black), sans-serif;
+    font-weight: var(--font-weight-black);
+  }
+
+  /* Base GT-Maru font class - maps to regular variant */
+  .font-gt-maru {
+    font-family: var(--font-gt-maru-regular), sans-serif;
+    font-weight: var(--font-weight-normal);
+  }
+
+  /* BSW Title 4 */
+  .bsw-title-4 {
+    color: var(--color-primary-a2);
+    font-family: var(--font-sharp-sans-semibold), sans-serif;
+    font-size: var(--text-2xl);
+    font-style: normal;
+    font-weight: var(--font-weight-semibold);
+    line-height: 32px;
+  }
+
+  /* BSW Body 4 */
+  .bsw-body-4 {
+    color: var(--color-secondary-a2);
+    font-family: var(--font-sharp-sans-semibold), sans-serif;
+    font-size: var(--text-lg);
+    font-style: normal;
+    font-weight: var(--font-weight-semibold);
+    line-height: 28px;
+  }
+
+  /* Text Color Utilities */
+  .text-accent {
+    color: var(--color-text-accent);
+  }
+}
+
+.position-center,
+.position-left,
+.position-right {
+  @apply flex items-center;
+}
+.position-center {
+  @apply justify-center;
+}
+.position-left {
+  @apply justify-start;
+}
+.position-right {
+  @apply justify-end;
+}
+
+.grid-three-tile {
+  @apply grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3;
+}
+
+.grid-image-text-split,
+.grid-equal-split {
+  @apply grid-cols-1;
+}
+
+@layer base {
+  @import 'plyr/dist/plyr.css';
+}
+.bottom-low-space {
+  @apply mb-5;
+}
+.bottom-medium-space {
+  @apply mb-10;
+}
+.bottom-large-space {
+  @apply mb-16;
+}
+.bottom-no-space {
+  @apply mb-0;
+}
+.top-low-space {
+  @apply mt-4;
+}
+.top-medium-space {
+  @apply mt-10;
+}
+.top-large-space {
+  @apply mt-16;
+}
+.top-no-space {
+  @apply mt-0;
+}
+.editing-mode .inside-editing-mode {
+  @apply opacity-100 visible pointer-events-auto;
+}
+
+.inside-editing-mode {
+  @apply opacity-0 invisible pointer-events-none;
+}
+.linklist:first-child ul a {
+  @apply text-lg font-semibold leading-7;
+}
+
+.linklist:nth-of-type(2) ul a {
+  @apply text-sm font-medium leading-none;
+}
+header .submenu:last-child ul {
+  right: 0;
+  left: auto;
+}
+header .row.component.column-splitter.basis-full .row {
+  @apply flex w-full;
+}
+header .row.component.column-splitter.basis-full .row .basis-full {
+  flex-basis: unset;
+}
+header .column-splitter [class~='basis-1/2']:nth-child(2) .row {
+  @apply md:gap-6;
+}
+.mega-nav-container .linklist a {
+  @apply text-secondary-foreground mix-blend-normal;
+}
+header .column-splitter [class~='basis-1/2']:nth-child(1) .row {
+  justify-content: flex-start;
+}
+.active-menu-item .meganav-item {
+  display: block;
+}
+/* Styling for the carousel component */
+.editing-mode .carouselComponent .component-content {
+  display: none;
+}
+
+.editing-mode .carouselComponent .slick-slider .component-content {
+  display: block;
+}
+
+.carouselComponent.zoom-effect .slick-slide {
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  opacity: 0.6;
+  transform: scale(0.9);
+}
+
+.carouselComponent.zoom-effect .slick-center {
+  opacity: 1;
+  transform: scale(1.05);
+  z-index: 2;
+}
+.blog-content-hover::after {
+  content: '';
+  font-family: bsw-icons;
+  font-size: inherit;
+  vertical-align: middle;
+  padding-left: 6px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.blog-content-hover:hover::after {
+  content: '';
+  opacity: 1;
+}
+
+/* Trending Articles - Featured Article Image Styling */
+.trending-featured-article .content-stretch img {
+  width: 100%;
+  height: 387px;
+  object-fit: cover;
+  margin-bottom: 24px;
+}
+.global-footer .global-footer-links a.global-footer-list-item_a_a:hover {
+  color: var(--color-primary-b2);
+}
+
+.rich-content-mid-page-banner h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-sharp-sans-semibold), sans-serif;
+  font-size: var(--text-2xl);
+  font-style: var(--font-style-normal);
+  font-weight: var(--font-weight-semibold);
+  line-height: 32px;
+}
+
+.rich-content-mid-page-banner p {
+  font-family: var(--font-sharp-sans-semibold), sans-serif;
+  font-size: var(--text-lg);
+  font-style: var(--font-style-normal);
+  font-weight: var(--font-weight-semibold);
+  line-height: 28px;
+  margin-top: 8px;
+}
+
+/* Custom Scrollbar Styles for NavigatorModal - Matching Figma Design */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary-b2) #eceded;
+  overflow-y: auto;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 100px !important;
+  -webkit-appearance: none; /* Remove default styling */
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #eceded;
+  border-radius: 0;
+  margin: 16px 0;
+  -webkit-box-shadow: inset 0 0 0 transparent; /* Remove default shadow */
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-primary-b2);
+  border-radius: 10px;
+  box-shadow: 2px 2px 6px 0px rgba(0, 0, 0, 0.15);
+  transition: background-color 0.2s ease;
+  width: 8px;
+  margin: 0 46px; /* Center the 8px thumb in 100px track (100-8)/2 = 46px */
+  min-height: 40px; /* Ensure thumb has minimum height */
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-b1);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:active {
+  background: var(--color-primary-b1);
+}
+
+/* Force scrollbar to always be visible on webkit browsers */
+.custom-scrollbar::-webkit-scrollbar-corner {
+  background: #eceded;
+}
+
+/* For Firefox - using the same colors */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary-b2) #eceded;
+}
+
+/* Custom Shadow SM for Figma Design */
+.shadow-sm-figma {
+  box-shadow: var(--shadow-sm-1-offset-x) var(--shadow-sm-1-offset-y) var(--shadow-sm-1-blur-radius)
+      var(--shadow-sm-1-spread-radius) var(--shadow-sm-1-color),
+    var(--shadow-sm-2-offset-x) var(--shadow-sm-2-offset-y) var(--shadow-sm-2-blur-radius)
+      var(--shadow-sm-2-spread-radius) var(--shadow-sm-2-color);
+}
+

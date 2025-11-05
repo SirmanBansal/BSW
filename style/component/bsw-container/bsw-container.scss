@@ -1,0 +1,47 @@
+  // Variables
+  $container-padding-small: 1.5rem;
+  $container-padding-medium: 2.5rem;
+  $container-width-small: 39.9375rem; // 639px
+  $container-width-medium: 61.9375rem; // 991px 
+  $container-width-large: 90rem; // 1440px
+  
+  // Breakpoints
+  $breakpoint-small: 320px;
+  $breakpoint-medium: 640px;
+  $breakpoint-large: 992px;
+  
+  // Mixins
+  @mixin container-base {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  @mixin container-padding($padding) {
+    padding-left: $padding;
+    padding-right: $padding;
+  }
+  
+  // Container styles
+  %bsw-container-shared {
+    @include container-base;
+    @include container-padding($container-padding-small);
+  
+    @media (min-width: $breakpoint-small) {
+      max-width: $container-width-small;
+    }
+  
+    @media (min-width: $breakpoint-medium) {
+      max-width: $container-width-medium;
+      @include container-padding($container-padding-medium);
+    }
+  
+    @media (min-width: $breakpoint-large) {
+      max-width: $container-width-large;
+    }
+  }
+  
+  // Main container class
+  .bsw-container {
+    @extend %bsw-container-shared;
+  }

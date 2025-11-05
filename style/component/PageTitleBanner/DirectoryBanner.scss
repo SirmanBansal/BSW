@@ -1,0 +1,450 @@
+// SCSS for DirectoryBanner Component - Simplified Path Design
+:root {
+  --directory-path-height: 30px; // Path thickness
+  --directory-path-color-top: var(--color-primary-a2); // Default top path color
+  --directory-path-color-bottom: var(--color-primary-a2); // Default bottom path color
+}
+
+// Specialty Color Mappings using CSS Variables from main.css
+.specialty-neuro {
+  --directory-path-color-top: var(--color-bsw-red); // #D5647A (chart-2)
+  --directory-path-color-bottom: var(--color-bsw-green); // #3F9F90 (chart-1)
+}
+
+.specialty-cardio {
+  --directory-path-color-top: var(--color-bsw-blue); // #007EB4
+  --directory-path-color-bottom: var(--color-primary-a1); // #003da6
+}
+
+.specialty-orthopedics {
+  --directory-path-color-top: var(--color-bsw-purple); // #8F659C
+  --directory-path-color-bottom: var(--color-tertiary-b1); // #5F277E
+}
+
+.specialty-oncology {
+  --directory-path-color-top: var(--color-bsw-red); // #D5647A
+  --directory-path-color-bottom: var(--color-system-b4); // #cd4660
+}
+
+// Orthogroup mappings (for backward compatibility)
+.orthogroup-hip {
+  --directory-path-color-top: var(--color-bsw-purple); // #8F659C
+  --directory-path-color-bottom: var(--color-tertiary-b1); // #5F277E
+}
+
+.orthogroup-knee {
+  --directory-path-color-top: var(--color-bsw-blue); // #007EB4
+  --directory-path-color-bottom: var(--color-primary-a1); // #003da6
+}
+
+.orthogroup-foot-and-ankle {
+  --directory-path-color-top: var(--color-bsw-red); // #D5647A
+  --directory-path-color-bottom: var(--color-system-b4); // #cd4660
+}
+
+.orthogroup-trauma {
+  --directory-path-color-top: var(--color-bsw-green); // #3F9F90
+  --directory-path-color-bottom: var(--color-system-a3); // #158570
+}
+
+// Dynamic Path Size Classes with Responsive Behavior
+
+// Large Path: Desktop=50px, Tablet=40px, Mobile=30px
+.path-size-large {
+  --directory-path-height: 50px; // Desktop/XL (992px+)
+
+  @media (max-width: 991px) {
+    --directory-path-height: 40px; // Tablet (640px-991px)
+  }
+
+  @media (max-width: 639px) {
+    --directory-path-height: 30px; // Mobile (320px-639px)
+  }
+}
+
+// Medium Path: Desktop=40px, Tablet=30px, Mobile=20px
+.path-size-medium {
+  --directory-path-height: 40px; // Desktop/XL (992px+)
+
+  @media (max-width: 991px) {
+    --directory-path-height: 30px; // Tablet (640px-991px)
+  }
+
+  @media (max-width: 639px) {
+    --directory-path-height: 20px; // Mobile (320px-639px)
+  }
+}
+
+// Small Path: Desktop=30px, Tablet=20px, Mobile=15px
+.path-size-small {
+  --directory-path-height: 30px; // Desktop/XL (992px+)
+
+  @media (max-width: 991px) {
+    --directory-path-height: 20px; // Tablet (640px-991px)
+  }
+
+  @media (max-width: 639px) {
+    --directory-path-height: 15px; // Mobile (320px-639px)
+  }
+}
+
+// Directory Banner Base Styles
+.directory-banner {
+  position: relative;
+  width: 100%;
+  background: var(--color-background, #ffffff);
+  overflow: visible;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  padding-bottom: 0;
+  padding-right: var(--spacing-10, 40px);
+  padding-left: 0;
+  min-height: 200px;
+
+  // Path Container - positioned on the left (base width for extra large)
+  .directory-path-container {
+    position: relative;
+    width: 451px; // Base width for extra large screens (1601px+)
+    flex-shrink: 0;
+    align-self: stretch;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    pointer-events: none;
+
+    // Horizontal path wrapper at top - GROWS to fill container width minus vertical path
+    .directory-path-horizontal-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: var(--directory-path-height); // Leave space for vertical path
+      height: var(--directory-path-height);
+      background: var(--directory-path-color-top);
+
+      .path-line-horizontal {
+        display: none; // Not needed, parent has the background
+      }
+    }
+
+    // Vertical path section (red) - Fixed at right edge of container
+    .directory-path-vertical {
+      position: absolute;
+      top: var(--directory-path-height);
+      right: 0; // Positioned at right edge
+      bottom: var(--directory-path-height);
+      width: var(--directory-path-height);
+      background: var(--directory-path-color-top);
+    }
+
+    // Top corner cap (dark) - where horizontal meets vertical at top
+    .directory-path-corner-top {
+      position: absolute;
+      top: 0;
+      right: 0; // At right edge where paths meet
+      width: var(--directory-path-height);
+      height: var(--directory-path-height);
+      background: var(--color-primary-a2, #364248);
+      clip-path: polygon(0 0, 100% 100%, 0 100%);
+    }
+
+    .directory-path-corner-top-three-stripes {
+      position: absolute;
+      top: 0;
+      right: 0; // At right edge where paths meet
+      width: var(--directory-path-height);
+      height: var(--directory-path-height);
+      background: var(--directory-path-color-top);
+    }
+
+    // Bottom corner transition - diagonal from red to green (bottom left)
+    .directory-path-corner-bottom {
+      position: absolute;
+      bottom: 0;
+      right: 0; // At right edge where paths meet
+      width: var(--directory-path-height);
+      height: var(--directory-path-height);
+      background: var(--color-primary-a2, #364248);
+      clip-path: polygon(0 0, 100% 0, 100% 100%);
+    }
+  }
+
+  // Main Content Container
+  .directory-banner-container {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: visible; // Allow bottom path to extend back
+  }
+
+  // Content Layout
+  .directory-banner-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    padding: 24px;
+    width: 100%;
+
+    // @media (max-width: 991px) {
+    //   flex-direction: column;
+    //   align-items: flex-start;
+    //   padding: var(--spacing-4, 16px);
+    // }
+  }
+
+  // Image Section
+  .directory-banner-image {
+    flex-shrink: 0;
+    width: 120px; // Standard size per Figma for all devices
+    height: 120px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  // Text Section
+  .directory-banner-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2, 8px);
+    min-width: 0;
+
+    .richtext-content {
+      max-width: 600px;
+    }
+  }
+
+  // CTAs Section (Desktop/Tablet)
+  .directory-banner-ctas {
+    display: flex;
+    gap: var(--spacing-6, 24px);
+    align-items: center;
+    flex-shrink: 0;
+    margin-left: auto;
+
+    @media (max-width: 991px) {
+      display: none;
+    }
+  }
+
+  // Bottom Green Path Element (inside container, extends to edge)
+  .directory-banner-path-bottom {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: flex-end;
+    height: var(--directory-path-height);
+    width: 100%; // Full width of container
+    overflow: visible;
+    position: relative;
+    flex-shrink: 0;
+
+    .path-line-bottom-grow {
+      flex: 1;
+      height: var(--directory-path-height);
+      background: var(--directory-path-color-bottom);
+      min-width: 0;
+    }
+
+    .path-cap-bottom-right {
+      width: var(--directory-path-height);
+      height: var(--directory-path-height);
+      background: var(--directory-path-color-bottom);
+      flex-shrink: 0;
+      position: relative;
+      // Create diagonal cap using clip-path
+      clip-path: polygon(100% 0, 0 0, 0 100%);
+    }
+  }
+}
+
+// Width Variants
+.directory-path-width-low {
+  --directory-path-height: 20px;
+}
+
+.directory-path-width-mid {
+  --directory-path-height: 30px;
+}
+
+.directory-path-width-high {
+  --directory-path-height: 40px;
+}
+
+// Color Variants
+.directory-banner-color-blue {
+  --directory-path-color-top: #007eb4;
+  --directory-path-color-bottom: #007eb4;
+}
+
+.directory-banner-color-bsw-blue {
+  --directory-path-color-top: #007eb4;
+  --directory-path-color-bottom: #007eb4;
+}
+
+.directory-banner-color-green,
+.directory-banner-color-bsw-green {
+  --directory-path-color-top: #3f9f90;
+  --directory-path-color-bottom: #3f9f90;
+}
+
+.directory-banner-color-purple,
+.directory-banner-color-bsw-purple {
+  --directory-path-color-top: #8f659c;
+  --directory-path-color-bottom: #8f659c;
+}
+
+.directory-banner-color-red,
+.directory-banner-color-bsw-red {
+  --directory-path-color-top: #d5647a;
+  --directory-path-color-bottom: #3f9f90;
+}
+
+// Mobile Sticky Footer for CTAs
+.directory-banner-mobile-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+  z-index: 50;
+
+  @media (min-width: 992px) {
+    display: none;
+  }
+
+  .directory-banner-mobile-ctas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+}
+
+// Responsive adjustments
+
+// Extra Large screens (1601px+) - node-id=27195-5208
+@media (min-width: 1601px) {
+  .directory-banner {
+    .directory-path-container {
+      width: 451px; // Extra large container per Figma
+
+      .directory-path-horizontal-top {
+        right: var(--directory-path-height); // Stretches to fill width
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 10% 100%);
+      }
+
+      .directory-path-vertical {
+        right: 0; // Fixed at right edge
+      }
+
+      .directory-path-corner-top,
+      .directory-path-corner-top-three-stripes,
+      .directory-path-corner-bottom {
+        right: 0; // At right edge where paths meet
+      }
+    }
+
+    .directory-banner-path-bottom {
+      width: 100%; // Full width
+    }
+  }
+}
+
+// Desktop (992px - 1600px) - node-id=26913-11142
+@media (min-width: 992px) and (max-width: 1600px) {
+  .directory-banner {
+    .directory-path-container {
+      width: 80px; // Desktop container per Figma (40px path + 40px vertical)
+
+      .directory-path-horizontal-top {
+        right: var(--directory-path-height); // Stretches to fill width
+      }
+
+      .directory-path-vertical {
+        right: 0; // Fixed at right edge
+      }
+
+      .directory-path-corner-top,
+      .directory-path-corner-top-three-stripes,
+      .directory-path-corner-bottom {
+        right: 0; // At right edge where paths meet
+      }
+    }
+
+    .directory-banner-path-bottom {
+      width: 100%; // Full width
+    }
+  }
+}
+
+// Tablet (640px - 991px) - node-id=26913-11143
+@media (min-width: 640px) and (max-width: 991px) {
+  .directory-banner {
+    padding-right: var(--spacing-4, 16px);
+    padding-left: 0;
+
+    .directory-path-container {
+      width: 70px; // Tablet container per Figma (40px path + 30px vertical)
+
+      .directory-path-horizontal-top {
+        right: var(--directory-path-height); // Stretches to fill width
+      }
+
+      .directory-path-vertical {
+        right: 0; // Fixed at right edge
+      }
+
+      .directory-path-corner-top,
+      .directory-path-corner-top-three-stripes,
+      .directory-path-corner-bottom {
+        right: 0; // At right edge where paths meet
+      }
+    }
+
+    // Adjust bottom path for tablet
+    .directory-banner-path-bottom {
+      width: 100%; // Full width
+    }
+  }
+}
+
+// Mobile (320px - 639px) - node-id=26913-11145
+@media (max-width: 639px) {
+  .directory-banner {
+    .directory-path-container {
+      width: 44px; // Mobile container per Figma (24px path + 20px vertical)
+
+      .directory-path-horizontal-top {
+        right: var(--directory-path-height); // Stretches to fill width
+      }
+
+      .directory-path-vertical {
+        right: 0; // Fixed at right edge
+      }
+
+      .directory-path-corner-top,
+      .directory-path-corner-top-three-stripes,
+      .directory-path-corner-bottom {
+        right: 0; // At right edge where paths meet
+      }
+    }
+
+    // Adjust bottom path for mobile
+    .directory-banner-path-bottom {
+      width: 100%; // Full width
+    }
+  }
+}

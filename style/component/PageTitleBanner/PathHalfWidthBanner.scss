@@ -1,0 +1,370 @@
+// SCSS Variables for Path Component
+:root {
+  --path-size: 0px;
+  --path-color: var(--color-primary-a2); // Default: #364248
+  --path-shade: var(--color-primary-a1); // Default: #003da6
+}
+
+// Orthogroup Color Mappings using CSS Variables from main.css
+.orthogroup-oncology {
+  --path-color: var(--color-bsw-blue); // #007EB4
+  --path-shade: var(--color-primary-a1); // #003da6
+}
+
+.orthogroup-knee {
+  --path-color: var(--color-bsw-blue); // #007EB4
+  --path-shade: var(--color-primary-a1); // #003da6
+}
+
+.orthogroup-hip {
+  --path-color: var(--color-bsw-purple); // #8F659C
+  --path-shade: var(--color-tertiary-b1); // #5F277E
+}
+
+.orthogroup-foot-and-ankle {
+  --path-color: var(--color-bsw-red); // #D5647A
+  --path-shade: var(--color-system-b4); // #cd4660
+}
+
+.orthogroup-hand-and-wrist {
+  --path-color: var(--color-primary-b1); // #ffb71b
+  --path-shade: var(--color-secondary-d1); // #ff9527
+}
+
+.orthogroup-spine {
+  --path-color: var(--color-primary-b1); // #ffb71b
+  --path-shade: var(--color-secondary-d1); // #ff9527
+}
+
+.orthogroup-shoulder {
+  --path-color: var(--color-bsw-red); // #D5647A
+  --path-shade: var(--color-system-b4); // #cd4660
+}
+
+.orthogroup-elbow {
+  --path-color: var(--color-bsw-blue); // #007EB4
+  --path-shade: var(--color-primary-a1); // #003da6
+}
+
+.orthogroup-trauma {
+  --path-color: var(--color-bsw-green); // #3F9F90
+  --path-shade: var(--color-system-a3); // #158570
+}
+
+.orthogroup-sports-medicine {
+  --path-color: var(--color-bsw-purple); // #8F659C
+  --path-shade: var(--color-tertiary-b1); // #5F277E
+}
+
+.orthogroup-joint-replacement {
+  --path-color: var(--color-bsw-green); // #3F9F90
+  --path-shade: var(--color-system-a3); // #158570
+}
+
+// Dynamic Path Size Classes
+// Large Path Size
+.path-size-large {
+  .path-container {
+    --path-size: 50px; // Mobile and iPad default
+
+    @media (min-width: 992px) {
+      --path-size: 70px; // Desktop
+    }
+  }
+}
+
+// Medium Path Size
+.path-size-medium {
+  .path-container {
+    --path-size: 40px; // Mobile and iPad default
+
+    @media (min-width: 992px) {
+      --path-size: 70px; // Desktop
+    }
+  }
+}
+
+// Small Path Size
+.path-size-small {
+  .path-container {
+    --path-size: 30px; // Mobile and iPad default
+
+    @media (min-width: 992px) {
+      --path-size: 50px; // Desktop
+    }
+  }
+}
+
+// Path Container Base Styles
+[class^='orthogroup'] {
+  overflow: visible;
+
+  .path-container {
+    display: flex;
+    z-index: 20;
+    position: relative;
+    transform: scaleX(-1);
+    width: 60%;
+    height: calc(100% + 40px); // Default fallback size (will be overridden by dynamic classes)
+    position: absolute;
+    bottom: 0;
+    right: 0;
+
+    // Responsive width adjustments (path size is now controlled by dynamic classes)
+    @media (min-width: 520px) {
+      width: 50%;
+      right: 0;
+    }
+
+    @media (min-width: 992px) {
+      width: 40%;
+      right: 0;
+    }
+
+    @media (min-width: 1200px) {
+      width: 50%;
+      right: 0;
+    }
+
+    .path-col {
+      display: flex;
+      flex: 1 1 100%;
+      flex-direction: column;
+
+      &:nth-of-type(even) {
+        flex: 0 0 var(--path-size);
+      }
+
+      &:nth-of-type(1),
+      &:nth-of-type(4),
+      &:nth-of-type(5),
+      &:nth-of-type(6) {
+        display: none;
+      }
+    }
+
+    .path-row {
+      display: flex;
+      flex: 1 1 100%;
+
+      &.prow-4 {
+        display: none;
+      }
+    }
+
+    .path-cap {
+      width: var(--path-size);
+      height: var(--path-size);
+      display: none;
+      position: relative;
+    }
+
+    .path-fill {
+      width: 100%;
+      height: 100%;
+    }
+
+    .cap-fill {
+      width: var(--path-size);
+      height: var(--path-size);
+    }
+
+    .cap-flip {
+      width: var(--path-size);
+      height: var(--path-size);
+      position: absolute;
+      top: 0;
+    }
+    // Column-specific styles
+    .path-col {
+      // Column 1 (pcol-1)
+      &.pcol-1 {
+        flex: 1 1 30%;
+
+        .path-row {
+          flex-direction: column;
+
+          &.prow-1 {
+            flex: 0 0 15%;
+
+            @media (min-width: 992px) {
+              flex: 0 0 25%;
+            }
+          }
+
+          &.prow-2 .path-fill {
+            background: var(--path-color);
+          }
+        }
+      }
+
+      // Column 2 (pcol-2)
+      &.pcol-2 {
+        .path-row {
+          flex-direction: column;
+
+          &.prow-1 {
+            flex: 0 0 var(--page-gap);
+
+            .path-fill {
+              background: var(--path-shade);
+            }
+          }
+
+          &.prow-2 {
+            flex: 1 1 100%;
+
+            .path-cap {
+              &:nth-of-type(1) {
+                display: none;
+
+                .cap-flip {
+                  background: linear-gradient(
+                    45deg,
+                    var(--color-primary-a2) 0%,
+                    var(--color-primary-a2) 50%,
+                    rgba(0, 0, 0, 0) 50%,
+                    rgba(0, 0, 0, 0) 100%
+                  );
+                }
+              }
+
+              &:nth-of-type(3) {
+                display: none;
+
+                .cap-flip {
+                  background: linear-gradient(
+                    225deg,
+                    var(--color-primary-a2) 0%,
+                    var(--color-primary-a2) 50%,
+                    rgba(0, 0, 0, 0) 50%,
+                    rgba(0, 0, 0, 0) 100%
+                  );
+                }
+              }
+            }
+
+            .path-fill {
+              background: var(--path-shade);
+            }
+          }
+
+          &.prow-3 {
+            flex: 0 0 var(--path-size);
+
+            .path-cap:nth-of-type(3) {
+              display: block;
+              background: linear-gradient(
+                225deg,
+                var(--color-primary-a2) 0%,
+                var(--color-primary-a2) 50%,
+                rgba(0, 0, 0, 0) 50%,
+                rgba(0, 0, 0, 0) 100%
+              );
+            }
+
+            .path-fill {
+              background: var(--path-color);
+            }
+          }
+        }
+      }
+
+      // Column 3 (pcol-3)
+      &.pcol-3 {
+        .path-row {
+          flex-direction: row;
+
+          &.prow-1 {
+            flex: 0 0 var(--page-gap);
+          }
+
+          &.prow-3 {
+            flex-direction: row;
+            flex: 0 0 var(--path-size);
+
+            .path-cap:nth-of-type(3) {
+              display: block;
+              background: linear-gradient(
+                45deg,
+                var(--path-color) 0%,
+                var(--path-color) 50%,
+                rgba(0, 0, 0, 0) 50%,
+                rgba(0, 0, 0, 0) 100%
+              );
+            }
+
+            .path-fill {
+              background: var(--path-color);
+            }
+          }
+        }
+      }
+
+      // Column 4 (pcol-4)
+      &.pcol-4 {
+        .path-row {
+          flex-direction: column;
+          display: none;
+
+          &.prow-1 {
+            flex: 0 0 5%;
+
+            @media (min-width: 992px) {
+              flex: 0 0 10%;
+            }
+          }
+
+          &.prow-2 {
+            flex: 0 0 25%;
+
+            @media (min-width: 992px) {
+              flex: 0 0 40%;
+            }
+
+            .path-cap {
+              &:nth-of-type(1) {
+                display: block;
+
+                .cap-flip {
+                  background: linear-gradient(
+                    45deg,
+                    var(--color-bsw-purple) 0%,
+                    var(--color-bsw-purple) 50%,
+                    rgba(0, 0, 0, 0) 50%,
+                    rgba(0, 0, 0, 0) 100%
+                  );
+                }
+              }
+
+              &:nth-of-type(3) {
+                display: block;
+
+                .cap-flip {
+                  background: linear-gradient(
+                    135deg,
+                    var(--color-primary-a2) 0%,
+                    var(--color-primary-a2) 50%,
+                    rgba(0, 0, 0, 0) 50%,
+                    rgba(0, 0, 0, 0) 100%
+                  );
+                }
+              }
+            }
+
+            .path-fill {
+              background: var(--color-bsw-purple);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+.path-col.pcol-3 {
+  .path-row.prow-3 {
+    .path-cap.pcap-2 {
+      transform: rotate(90deg);
+    }
+  }
+}
